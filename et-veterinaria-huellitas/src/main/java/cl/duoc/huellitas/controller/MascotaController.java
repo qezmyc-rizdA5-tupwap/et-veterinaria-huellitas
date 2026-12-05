@@ -122,17 +122,23 @@ public class MascotaController {
 
 
     private void cargarMascotas() {
-
         try {
             listaMascotas.setAll(
                     mascotaRepository.listarMascotas()
             );
+
+            System.out.println("Mascotas encontradas: " + listaMascotas.size());
+
+            for (Mascota mascota : listaMascotas) {
+                System.out.println("Nombre: " + mascota.getNombre());
+            }
 
             mensajeLabel.setText(
                     "Mascotas cargadas: " + listaMascotas.size()
             );
 
         } catch (PersistenciaException e) {
+            e.printStackTrace();
 
             mostrarAlerta(
                     Alert.AlertType.ERROR,
