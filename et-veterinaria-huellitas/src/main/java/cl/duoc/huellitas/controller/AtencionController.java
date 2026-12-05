@@ -12,6 +12,7 @@ import cl.duoc.huellitas.dao.PersistenciaException;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -25,6 +26,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -39,6 +41,7 @@ public class AtencionController {
     @FXML private TextField codigoField;
     @FXML private TextField fechaHoraField;
     @FXML private TextField profesionalField;
+    @FXML private TextField buscarAtencionField;
 
     @FXML private ComboBox<Mascota> mascotaComboBox;
     @FXML private ComboBox<String> tipoComboBox;
@@ -67,6 +70,8 @@ public class AtencionController {
     private final ObservableList<AtencionVeterinaria> listaAtenciones =
             FXCollections.observableArrayList();
 
+    private FilteredList<AtencionVeterinaria> atencionesFiltradas;
+
     private final DateTimeFormatter formatoFecha =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
@@ -84,9 +89,48 @@ public class AtencionController {
                 "Séxtuple canina"
         ));
 
-        atencionesTable.setItems(listaAtenciones);
-
         configurarColumnas();
+
+        // Lista que permite filtrar las atenciones sin modificar la lista original.
+        atencionesFiltradas = new FilteredList<>(listaAtenciones, atencion -> true);
+        atencionesTable.setItems(atencionesFiltradas);
+
+        // El filtro se actualiza automáticamente mientras se escribe.
+        buscarAtencionField.textProperty().addListener((observable, anterior, nuevo) -> {
+
+            String filtro = nuevo == null
+                    ? ""
+                    : nuevo.trim().toLowerCase();
+
+            atencionesFiltradas.setPredicate(atencion -> {
+
+                if (filtro.isEmpty()) {
+                    return true;
+                }
+
+                String codigo = atencion.getCodigoAtencion() == null
+                        ? ""
+                        : atencion.getCodigoAtencion().toLowerCase();
+
+                String nombreMascota = atencion.getMascota() == null
+                        || atencion.getMascota().getNombre() == null
+                        ? ""
+                        : atencion.getMascota().getNombre().toLowerCase();
+
+                String estado = atencion.getEstado() == null
+                        ? ""
+                        : atencion.getEstado().toLowerCase();
+
+                String tipo = atencion.getTipoAtencion() == null
+                        ? ""
+                        : atencion.getTipoAtencion().toLowerCase();
+
+                return codigo.contains(filtro)
+                        || nombreMascota.contains(filtro)
+                        || estado.contains(filtro)
+                        || tipo.contains(filtro);
+            });
+        });
 
         tipoComboBox.setOnAction(event -> cambiarFormulario());
 
@@ -98,7 +142,6 @@ public class AtencionController {
         cargarMascotas();
         cargarAtenciones();
         generarCodigo();
-
     }
 
     private void configurarColumnas() {
@@ -133,7 +176,6 @@ public class AtencionController {
                                 cell.getValue().calcularCosto())
                 )
         );
-
     }
 
     private void cargarMascotas() {
@@ -154,9 +196,7 @@ public class AtencionController {
                     "Error al cargar mascotas",
                     e.getMessage()
             );
-
         }
-
     }
 
     private void cargarAtenciones() {
@@ -177,9 +217,7 @@ public class AtencionController {
                     "Error al cargar atenciones",
                     e.getMessage()
             );
-
         }
-
     }
 
     private void cambiarFormulario() {
@@ -193,7 +231,6 @@ public class AtencionController {
 
         vacunacionBox.setVisible("VACUNACION".equals(tipo));
         vacunacionBox.setManaged("VACUNACION".equals(tipo));
-
     }
 
     @FXML
@@ -287,7 +324,6 @@ public class AtencionController {
                         vacunaComboBox.getValue(),
                         dosis
                 );
-
             }
 
             atencionRepository.registrarAtencion(atencion);
@@ -312,16 +348,13 @@ public class AtencionController {
                     "No se pudo registrar",
                     e.getMessage()
             );
-
         }
-
     }
 
     private boolean camposComunesVacios() {
 
         return fechaHoraField.getText().trim().isEmpty()
                 || profesionalField.getText().trim().isEmpty();
-
     }
 
     @FXML
@@ -367,11 +400,8 @@ public class AtencionController {
                         "Error al actualizar",
                         e.getMessage()
                 );
-
             }
-
         });
-
     }
 
     @FXML
@@ -414,11 +444,8 @@ public class AtencionController {
                         "Error al eliminar",
                         e.getMessage()
                 );
-
             }
-
         }
-
     }
 
     @FXML
@@ -439,6 +466,8 @@ public class AtencionController {
             ventana.setScene(new Scene(root));
             ventana.setMinWidth(800);
             ventana.setMinHeight(550);
+
+            ventana.initModality(Modality.APPLICATION_MODAL);
             ventana.showAndWait();
 
             cargarMascotas();
@@ -450,9 +479,7 @@ public class AtencionController {
                     "Error al abrir mascotas",
                     e.getMessage()
             );
-
         }
-
     }
 
     @FXML
@@ -475,7 +502,6 @@ public class AtencionController {
         generarCodigo();
 
         mostrarMensaje("Formulario limpio.");
-
     }
 
     private void generarCodigo() {
@@ -502,21 +528,17 @@ public class AtencionController {
                 } catch (NumberFormatException ignored) {
                     // Ignora códigos que no tengan el formato esperado.
                 }
-
             }
-
         }
 
         codigoField.setText(
                 String.format("AT-%d-%04d", anio, mayor + 1)
         );
-
     }
 
     private void mostrarMensaje(String mensaje) {
 
         mensajeLabel.setText(mensaje);
-
     }
 
     private void mostrarAlerta(
@@ -529,7 +551,5 @@ public class AtencionController {
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
-
     }
-
 }
