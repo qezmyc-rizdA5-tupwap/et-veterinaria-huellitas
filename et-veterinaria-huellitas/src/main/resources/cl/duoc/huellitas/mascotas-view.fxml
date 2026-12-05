@@ -2,24 +2,28 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            prefWidth="900.0"
-            prefHeight="600.0"
+            fx:controller="cl.duoc.huellitas.controller.MascotaController"
+            prefWidth="1000.0"
+            prefHeight="700.0"
             style="-fx-background-color: #F5F7FA;">
 
     <top>
         <VBox spacing="8.0"
-              style="-fx-background-color: #FFFFFF;">
+              style="-fx-background-color: white;">
             <padding>
-                <Insets top="20.0" right="25.0" bottom="20.0" left="25.0"/>
+                <Insets top="20" right="25" bottom="20" left="25"/>
             </padding>
 
             <Label text="Gestión de mascotas"
@@ -31,30 +35,113 @@
     </top>
 
     <center>
-        <VBox spacing="15.0">
+        <VBox spacing="15">
             <padding>
-                <Insets top="25.0" right="25.0" bottom="25.0" left="25.0"/>
+                <Insets top="20" right="25" bottom="20" left="25"/>
             </padding>
+
+            <Label text="Datos de la mascota"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #263746;"/>
+
+            <GridPane hgap="15" vgap="12">
+
+                <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="codigoField"
+                           promptText="Ingrese el código"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="0"/>
+
+                <Label text="Nombre:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="nombreField"
+                           promptText="Nombre de la mascota"
+                           GridPane.columnIndex="3"
+                           GridPane.rowIndex="0"/>
+
+                <Label text="Especie:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="especieComboBox"
+                          promptText="Seleccione especie"
+                          prefWidth="180"
+                          GridPane.columnIndex="1"
+                          GridPane.rowIndex="1"/>
+
+                <Label text="Edad:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="edadField"
+                           promptText="Edad en años"
+                           GridPane.columnIndex="3"
+                           GridPane.rowIndex="1"/>
+
+                <Label text="Responsable:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="responsableField"
+                           promptText="Nombre del responsable"
+                           GridPane.columnIndex="1"
+                           GridPane.rowIndex="2"/>
+
+                <Label text="Teléfono:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <TextField fx:id="telefonoField"
+                           promptText="9 dígitos"
+                           GridPane.columnIndex="3"
+                           GridPane.rowIndex="2"/>
+
+            </GridPane>
 
             <Label text="Mascotas registradas"
                    style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #263746;"/>
 
-            <TableView VBox.vgrow="ALWAYS">
+            <TableView fx:id="mascotasTable"
+                       VBox.vgrow="ALWAYS">
+
                 <columns>
-                    <TableColumn text="Código" prefWidth="100.0"/>
-                    <TableColumn text="Nombre" prefWidth="140.0"/>
-                    <TableColumn text="Especie" prefWidth="110.0"/>
-                    <TableColumn text="Edad" prefWidth="80.0"/>
-                    <TableColumn text="Responsable" prefWidth="160.0"/>
-                    <TableColumn text="Teléfono" prefWidth="130.0"/>
+                    <TableColumn fx:id="codigoColumn"
+                                 text="Código"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="nombreColumn"
+                                 text="Nombre"
+                                 prefWidth="130"/>
+
+                    <TableColumn fx:id="especieColumn"
+                                 text="Especie"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="edadColumn"
+                                 text="Edad"
+                                 prefWidth="70"/>
+
+                    <TableColumn fx:id="responsableColumn"
+                                 text="Responsable"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="telefonoColumn"
+                                 text="Teléfono"
+                                 prefWidth="130"/>
                 </columns>
+
             </TableView>
 
-            <HBox spacing="10.0">
-                <Button text="Registrar mascota" prefWidth="150.0"/>
-                <Button text="Modificar" prefWidth="110.0"/>
-                <Button text="Eliminar" prefWidth="110.0"/>
+            <HBox spacing="10">
+
+                <Button text="Registrar"
+                        onAction="#registrarMascota"
+                        prefWidth="110"/>
+
+                <Button text="Modificar"
+                        onAction="#modificarMascota"
+                        prefWidth="110"/>
+
+                <Button text="Eliminar"
+                        onAction="#eliminarMascota"
+                        prefWidth="110"/>
+
+                <Button text="Limpiar"
+                        onAction="#limpiarCampos"
+                        prefWidth="110"/>
+
             </HBox>
+
+            <Label fx:id="mensajeLabel"
+                   text="Seleccione una mascota o ingrese sus datos."
+                   style="-fx-text-fill: #64748B;"/>
+
         </VBox>
     </center>
 
