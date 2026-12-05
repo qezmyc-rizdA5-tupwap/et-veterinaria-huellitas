@@ -1,3 +1,4 @@
+
 package cl.duoc.huellitas.model;
 
 public class Vacunacion extends AtencionVeterinaria {
@@ -38,8 +39,10 @@ public class Vacunacion extends AtencionVeterinaria {
     }
 
     public void setDosisMl(double dosisMl) throws DatoInvalidoException {
-        if (dosisMl <= 0.1 || dosisMl > 5.0) {
-            throw new DatoInvalidoException("La dosis debe estar entre 0.1 y 10 ml.");
+        if (dosisMl < 0.1 || dosisMl > 5.0) {
+            throw new DatoInvalidoException(
+                    "La dosis debe estar entre 0.1 y 5.0 ml."
+            );
         }
         this.dosisMl = dosisMl;
     }

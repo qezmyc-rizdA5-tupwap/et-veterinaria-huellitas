@@ -15,8 +15,8 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.huellitas.controller.AtencionController"
-            prefWidth="1100.0"
-            prefHeight="800.0"
+            prefWidth="1200.0"
+            prefHeight="850.0"
             style="-fx-background-color: #F5F7FA;">
 
     <top>
@@ -66,7 +66,7 @@
                             <Label text="Fecha y hora:"
                                    GridPane.columnIndex="2" GridPane.rowIndex="0"/>
                             <TextField fx:id="fechaHoraField"
-                                       promptText="AAAA-MM-DD HH:MM"
+                                       promptText="AAAA-MM-DD HH:MM:SS"
                                        GridPane.columnIndex="3" GridPane.rowIndex="0"/>
 
                             <Label text="Profesional:"
@@ -128,7 +128,7 @@
                                 <VBox spacing="5.0">
                                     <Label text="Dosis (ml):"/>
                                     <TextField fx:id="dosisField"
-                                               promptText="Ej: 1.0"
+                                               promptText="Ej: 0.1"
                                                prefWidth="150"/>
                                 </VBox>
                             </HBox>
@@ -151,7 +151,7 @@
                                style="-fx-text-fill: #64748B;"/>
                     </VBox>
 
-                    <!-- TABLA -->
+                    <!-- TABLA DE ATENCIONES -->
                     <VBox spacing="12.0"
                           style="-fx-background-color: white; -fx-background-radius: 8;">
 
@@ -168,34 +168,51 @@
                                    style="-fx-font-weight: bold;"/>
 
                             <TextField fx:id="buscarAtencionField"
-                                       promptText="Buscar por código, mascota o estado..."
-                                       prefWidth="350"/>
+                                       promptText="Buscar por código, mascota, profesional, detalle o estado..."
+                                       prefWidth="450"/>
                         </HBox>
 
                         <TableView fx:id="atencionesTable"
-                                   prefHeight="300"
+                                   prefHeight="350"
+                                   minWidth="1200"
                                    VBox.vgrow="ALWAYS">
 
                             <columns>
                                 <TableColumn fx:id="codigoColumn"
                                              text="Código"
-                                             prefWidth="130"/>
+                                             prefWidth="125"/>
 
                                 <TableColumn fx:id="mascotaColumn"
                                              text="Mascota"
-                                             prefWidth="150"/>
+                                             prefWidth="120"/>
 
                                 <TableColumn fx:id="tipoColumn"
-                                             text="Tipo de atención"
-                                             prefWidth="170"/>
+                                             text="Tipo"
+                                             prefWidth="110"/>
+
+                                <TableColumn fx:id="fechaColumn"
+                                             text="Fecha y hora"
+                                             prefWidth="155"/>
+
+                                <TableColumn fx:id="profesionalColumn"
+                                             text="Profesional"
+                                             prefWidth="145"/>
+
+                                <TableColumn fx:id="detalleColumn"
+                                             text="Motivo / Vacuna"
+                                             prefWidth="190"/>
+
+                                <TableColumn fx:id="duracionDosisColumn"
+                                             text="Duración / Dosis"
+                                             prefWidth="125"/>
 
                                 <TableColumn fx:id="estadoColumn"
                                              text="Estado"
-                                             prefWidth="130"/>
+                                             prefWidth="115"/>
 
                                 <TableColumn fx:id="costoColumn"
                                              text="Costo"
-                                             prefWidth="120"/>
+                                             prefWidth="110"/>
                             </columns>
                         </TableView>
 

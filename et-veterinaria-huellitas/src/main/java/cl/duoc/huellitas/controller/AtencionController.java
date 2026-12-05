@@ -1,5 +1,7 @@
+
 package cl.duoc.huellitas.controller;
 
+import cl.duoc.huellitas.dao.PersistenciaException;
 import cl.duoc.huellitas.model.AtencionVeterinaria;
 import cl.duoc.huellitas.model.ConsultaGeneral;
 import cl.duoc.huellitas.model.DatoInvalidoException;
@@ -7,7 +9,6 @@ import cl.duoc.huellitas.model.Mascota;
 import cl.duoc.huellitas.model.Vacunacion;
 import cl.duoc.huellitas.repository.AtencionRepository;
 import cl.duoc.huellitas.repository.MascotaRepository;
-import cl.duoc.huellitas.dao.PersistenciaException;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -59,6 +60,10 @@ public class AtencionController {
     @FXML private TableColumn<AtencionVeterinaria, String> codigoColumn;
     @FXML private TableColumn<AtencionVeterinaria, String> mascotaColumn;
     @FXML private TableColumn<AtencionVeterinaria, String> tipoColumn;
+    @FXML private TableColumn<AtencionVeterinaria, String> fechaColumn;
+    @FXML private TableColumn<AtencionVeterinaria, String> profesionalColumn;
+    @FXML private TableColumn<AtencionVeterinaria, String> detalleColumn;
+    @FXML private TableColumn<AtencionVeterinaria, String> duracionDosisColumn;
     @FXML private TableColumn<AtencionVeterinaria, String> estadoColumn;
     @FXML private TableColumn<AtencionVeterinaria, String> costoColumn;
 
@@ -91,11 +96,9 @@ public class AtencionController {
 
         configurarColumnas();
 
-        // Lista que permite filtrar las atenciones sin modificar la lista original.
         atencionesFiltradas = new FilteredList<>(listaAtenciones, atencion -> true);
         atencionesTable.setItems(atencionesFiltradas);
 
-        // El filtro se actualiza automáticamente mientras se escribe.
         buscarAtencionField.textProperty().addListener((observable, anterior, nuevo) -> {
 
             String filtro = nuevo == null
@@ -108,27 +111,24 @@ public class AtencionController {
                     return true;
                 }
 
-                String codigo = atencion.getCodigoAtencion() == null
-                        ? ""
-                        : atencion.getCodigoAtencion().toLowerCase();
-
+                String codigo = textoSeguro(atencion.getCodigoAtencion());
                 String nombreMascota = atencion.getMascota() == null
-                        || atencion.getMascota().getNombre() == null
                         ? ""
-                        : atencion.getMascota().getNombre().toLowerCase();
+                        : textoSeguro(atencion.getMascota().getNombre());
 
-                String estado = atencion.getEstado() == null
-                        ? ""
-                        : atencion.getEstado().toLowerCase();
-
-                String tipo = atencion.getTipoAtencion() == null
-                        ? ""
-                        : atencion.getTipoAtencion().toLowerCase();
+                String estado = textoSeguro(atencion.getEstado());
+                String tipo = textoSeguro(atencion.getTipoAtencion());
+                String profesional = textoSeguro(atencion.getProfesional());
+                String fecha = textoSeguro(atencion.getFechaHora());
+                String detalle = obtenerDetalle(atencion).toLowerCase();
 
                 return codigo.contains(filtro)
                         || nombreMascota.contains(filtro)
                         || estado.contains(filtro)
-                        || tipo.contains(filtro);
+                        || tipo.contains(filtro)
+                        || profesional.contains(filtro)
+                        || fecha.contains(filtro)
+                        || detalle.contains(filtro);
             });
         });
 
@@ -148,25 +148,51 @@ public class AtencionController {
 
         codigoColumn.setCellValueFactory(cell ->
                 new SimpleStringProperty(
-                        cell.getValue().getCodigoAtencion()
+                        textoSeguro(cell.getValue().getCodigoAtencion())
                 )
         );
 
-        mascotaColumn.setCellValueFactory(cell ->
-                new SimpleStringProperty(
-                        cell.getValue().getMascota().getNombre()
-                )
-        );
+        mascotaColumn.setCellValueFactory(cell -> {
+            Mascota mascota = cell.getValue().getMascota();
+
+            return new SimpleStringProperty(
+                    mascota == null ? "" : textoSeguro(mascota.getNombre())
+            );
+        });
 
         tipoColumn.setCellValueFactory(cell ->
                 new SimpleStringProperty(
-                        cell.getValue().getTipoAtencion()
+                        textoSeguro(cell.getValue().getTipoAtencion())
+                )
+        );
+
+        fechaColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(
+                        textoSeguro(cell.getValue().getFechaHora())
+                )
+        );
+
+        profesionalColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(
+                        textoSeguro(cell.getValue().getProfesional())
+                )
+        );
+
+        detalleColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(
+                        obtenerDetalle(cell.getValue())
+                )
+        );
+
+        duracionDosisColumn.setCellValueFactory(cell ->
+                new SimpleStringProperty(
+                        obtenerDuracionDosis(cell.getValue())
                 )
         );
 
         estadoColumn.setCellValueFactory(cell ->
                 new SimpleStringProperty(
-                        cell.getValue().getEstado()
+                        textoSeguro(cell.getValue().getEstado())
                 )
         );
 
@@ -176,6 +202,47 @@ public class AtencionController {
                                 cell.getValue().calcularCosto())
                 )
         );
+    }
+
+    private String obtenerDetalle(AtencionVeterinaria atencion) {
+
+        if (atencion instanceof ConsultaGeneral) {
+
+            ConsultaGeneral consulta = (ConsultaGeneral) atencion;
+
+            return consulta.getMotivoConsulta();
+
+        } else if (atencion instanceof Vacunacion) {
+
+            Vacunacion vacunacion = (Vacunacion) atencion;
+
+            return vacunacion.getNombreVacuna();
+        }
+
+        return "";
+    }
+
+    private String obtenerDuracionDosis(AtencionVeterinaria atencion) {
+
+        if (atencion instanceof ConsultaGeneral) {
+
+            ConsultaGeneral consulta = (ConsultaGeneral) atencion;
+
+            return consulta.getDuracionMinutos() + " minutos";
+
+        } else if (atencion instanceof Vacunacion) {
+
+            Vacunacion vacunacion = (Vacunacion) atencion;
+
+            return String.format("%.2f ml", vacunacion.getDosisMl());
+        }
+
+        return "";
+    }
+
+    private String textoSeguro(String texto) {
+
+        return texto == null ? "" : texto.toLowerCase();
     }
 
     private void cargarMascotas() {
@@ -251,14 +318,12 @@ public class AtencionController {
                 return;
             }
 
-            LocalDateTime fechaHora =
-                    LocalDateTime.parse(
-                            fechaHoraField.getText().trim(),
-                            formatoFecha
-                    );
+            LocalDateTime fechaHora = LocalDateTime.parse(
+                    fechaHoraField.getText().trim(),
+                    formatoFecha
+            );
 
             String fecha = fechaHora.format(formatoFecha);
-
             String codigo = codigoField.getText();
             String profesional = profesionalField.getText().trim();
 
@@ -280,7 +345,9 @@ public class AtencionController {
                     return;
                 }
 
-                int duracion = Integer.parseInt(duracionField.getText().trim());
+                int duracion = Integer.parseInt(
+                        duracionField.getText().trim()
+                );
 
                 if (duracion < 15 || duracion > 90) {
                     mostrarMensaje("La duración debe estar entre 15 y 90 minutos.");
@@ -310,8 +377,8 @@ public class AtencionController {
                         dosisField.getText().trim().replace(",", ".")
                 );
 
-                if (dosis <= 0.1 || dosis > 5.0) {
-                    mostrarMensaje("La dosis debe ser mayor que 0.1 y hasta 5.0 ml.");
+                if (dosis < 0.1 || dosis > 5.0) {
+                    mostrarMensaje("La dosis debe estar entre 0.1 y 5.0 ml.");
                     return;
                 }
 

@@ -19,13 +19,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 public class MascotaController {
 
-
     private final MascotaRepository mascotaRepository = new MascotaRepository();
-
 
     private final ObservableList<Mascota> listaMascotas =
             FXCollections.observableArrayList();
-
 
     @FXML
     private TextField codigoField;
@@ -69,15 +66,12 @@ public class MascotaController {
     @FXML
     private Label mensajeLabel;
 
-
     @FXML
     public void initialize() {
-
 
         especieComboBox.setItems(
                 FXCollections.observableArrayList("Perro", "Gato")
         );
-
 
         codigoColumn.setCellValueFactory(
                 new PropertyValueFactory<>("codigoMascota")
@@ -103,12 +97,9 @@ public class MascotaController {
                 new PropertyValueFactory<>("telefono")
         );
 
-
         mascotasTable.setItems(listaMascotas);
 
-
         cargarMascotas();
-
 
         mascotasTable.getSelectionModel()
                 .selectedItemProperty()
@@ -120,25 +111,19 @@ public class MascotaController {
                 });
     }
 
-
     private void cargarMascotas() {
+
         try {
+
             listaMascotas.setAll(
                     mascotaRepository.listarMascotas()
             );
-
-            System.out.println("Mascotas encontradas: " + listaMascotas.size());
-
-            for (Mascota mascota : listaMascotas) {
-                System.out.println("Nombre: " + mascota.getNombre());
-            }
 
             mensajeLabel.setText(
                     "Mascotas cargadas: " + listaMascotas.size()
             );
 
         } catch (PersistenciaException e) {
-            e.printStackTrace();
 
             mostrarAlerta(
                     Alert.AlertType.ERROR,
@@ -148,12 +133,10 @@ public class MascotaController {
         }
     }
 
-
     @FXML
     private void registrarMascota() {
 
         try {
-
 
             if (camposVacios()) {
                 mensajeLabel.setText(
@@ -161,7 +144,6 @@ public class MascotaController {
                 );
                 return;
             }
-
 
             if (!edadField.getText().trim().matches("\\d+")) {
                 mensajeLabel.setText(
@@ -174,6 +156,12 @@ public class MascotaController {
                     edadField.getText().trim()
             );
 
+            if (edad < 0 || edad > 30) {
+                mensajeLabel.setText(
+                        "La edad debe estar entre 0 y 30 años."
+                );
+                return;
+            }
 
             if (!telefonoField.getText().trim().matches("\\d{9}")) {
                 mensajeLabel.setText(
@@ -182,23 +170,18 @@ public class MascotaController {
                 return;
             }
 
-            // Crear el objeto mascota
             Mascota mascota = new Mascota(
-                    codigoField.getText(),
-                    nombreField.getText(),
+                    codigoField.getText().trim(),
+                    nombreField.getText().trim(),
                     especieComboBox.getValue(),
                     edad,
-                    responsableField.getText(),
-                    telefonoField.getText()
+                    responsableField.getText().trim(),
+                    telefonoField.getText().trim()
             );
-
 
             mascotaRepository.registrarMascota(mascota);
 
-
             cargarMascotas();
-
-
             limpiarCampos();
 
             mensajeLabel.setText(
@@ -220,7 +203,6 @@ public class MascotaController {
             );
         }
     }
-
 
     @FXML
     private void modificarMascota() {
@@ -256,6 +238,13 @@ public class MascotaController {
                     edadField.getText().trim()
             );
 
+            if (edad < 0 || edad > 30) {
+                mensajeLabel.setText(
+                        "La edad debe estar entre 0 y 30 años."
+                );
+                return;
+            }
+
             if (!telefonoField.getText().trim().matches("\\d{9}")) {
                 mensajeLabel.setText(
                         "El teléfono debe tener 9 dígitos numéricos."
@@ -263,16 +252,14 @@ public class MascotaController {
                 return;
             }
 
-
             Mascota mascotaActualizada = new Mascota(
                     seleccionada.getCodigoMascota(),
-                    nombreField.getText(),
+                    nombreField.getText().trim(),
                     especieComboBox.getValue(),
                     edad,
-                    responsableField.getText(),
-                    telefonoField.getText()
+                    responsableField.getText().trim(),
+                    telefonoField.getText().trim()
             );
-
 
             mascotaRepository.actualizarMascota(
                     mascotaActualizada
@@ -285,6 +272,12 @@ public class MascotaController {
                     "Mascota modificada correctamente."
             );
 
+        } catch (NumberFormatException e) {
+
+            mensajeLabel.setText(
+                    "La edad ingresada no es válida."
+            );
+
         } catch (DatoInvalidoException | PersistenciaException e) {
 
             mostrarAlerta(
@@ -294,7 +287,6 @@ public class MascotaController {
             );
         }
     }
-
 
     @FXML
     private void eliminarMascota() {
@@ -352,7 +344,6 @@ public class MascotaController {
         });
     }
 
-
     private void mostrarDatos(Mascota mascota) {
 
         codigoField.setText(
@@ -379,14 +370,12 @@ public class MascotaController {
                 mascota.getTelefono()
         );
 
-
         codigoField.setEditable(false);
 
         mensajeLabel.setText(
                 "Mascota seleccionada: " + mascota.getNombre()
         );
     }
-
 
     @FXML
     private void limpiarCampos() {
@@ -407,7 +396,6 @@ public class MascotaController {
         );
     }
 
-
     private boolean camposVacios() {
 
         return codigoField.getText().trim().isEmpty()
@@ -417,7 +405,6 @@ public class MascotaController {
                 || responsableField.getText().trim().isEmpty()
                 || telefonoField.getText().trim().isEmpty();
     }
-
 
     private void mostrarAlerta(
             Alert.AlertType tipo,
