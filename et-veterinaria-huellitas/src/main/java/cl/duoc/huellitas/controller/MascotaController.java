@@ -152,6 +152,20 @@ public class MascotaController {
                 return;
             }
 
+            if (!nombreField.getText().trim().matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
+                mensajeLabel.setText(
+                        "El nombre solo debe contener letras."
+                );
+                return;
+            }
+
+            if (!responsableField.getText().trim().matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ ]+")) {
+                mensajeLabel.setText(
+                        "El nombre del responsable solo debe contener letras."
+                );
+                return;
+            }
+
             int edad = Integer.parseInt(
                     edadField.getText().trim()
             );

@@ -318,6 +318,13 @@ public class AtencionController {
                 return;
             }
 
+            if (!profesionalField.getText().trim().matches("[a-zA-ZáéíóúÁÉÍÓÚñÑ. ]+")) {
+                mensajeLabel.setText(
+                        "El nombre del profesional solo debe contener letras."
+                );
+                return;
+            }
+
             LocalDateTime fechaHora = LocalDateTime.parse(
                     fechaHoraField.getText().trim(),
                     formatoFecha
