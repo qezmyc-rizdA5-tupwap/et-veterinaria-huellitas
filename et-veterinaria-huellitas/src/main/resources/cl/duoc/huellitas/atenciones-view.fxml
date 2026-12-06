@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
@@ -8,229 +9,171 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<BorderPane xmlns="http://javafx.com/javafx/21"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.huellitas.controller.AtencionController"
-            prefWidth="1200.0"
-            prefHeight="850.0"
-            style="-fx-background-color: #F5F7FA;">
+<BorderPane prefHeight="850.0" prefWidth="1200.0" style="-fx-background-color: #F5F7FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.huellitas.controller.AtencionController">
 
     <top>
-        <VBox spacing="8.0"
-              style="-fx-background-color: white; -fx-border-color: transparent transparent #DCE2E8 transparent; -fx-border-width: 0 0 1 0;">
+        <VBox spacing="8.0" style="-fx-background-color: #FFFFFF; -fx-border-color: transparent transparent #DCE2E8 transparent; -fx-border-width: 0 0 1 0;">
             <padding>
-                <Insets top="20" right="25" bottom="20" left="25"/>
+                <Insets bottom="20" left="25" right="25" top="20" />
             </padding>
 
-            <Label text="Huellitas del Valle"
-                   style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #263746;"/>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #263746;" text="Huellitas del Valle" />
 
-            <Label text="Gestión de atenciones veterinarias"
-                   style="-fx-font-size: 15px; -fx-text-fill: #64748B;"/>
+            <Label style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #64748B;" text="Gestión de atenciones veterinarias" />
         </VBox>
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true"
-                    style="-fx-background-color: transparent; -fx-background: transparent;">
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
             <content>
                 <VBox spacing="18.0">
                     <padding>
-                        <Insets top="20" right="25" bottom="25" left="25"/>
+                        <Insets bottom="25" left="25" right="25" top="20" />
                     </padding>
 
                     <!-- FORMULARIO -->
-                    <VBox spacing="15.0"
-                          style="-fx-background-color: white; -fx-background-radius: 8;">
+                    <VBox spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 8;">
 
                         <padding>
-                            <Insets top="20" right="20" bottom="20" left="20"/>
+                            <Insets bottom="20" left="20" right="20" top="20" />
                         </padding>
 
-                        <Label text="Registrar atención"
-                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #263746;"/>
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #263746;" text="Registrar atención" />
 
                         <GridPane hgap="15.0" vgap="12.0">
 
-                            <Label text="Código:"
-                                   GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                            <TextField fx:id="codigoField"
-                                       promptText="Se genera automáticamente"
-                                       editable="false"
-                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                            <TextField fx:id="codigoField" editable="false" promptText="Se genera automáticamente" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                            <Label text="Fecha y hora:"
-                                   GridPane.columnIndex="2" GridPane.rowIndex="0"/>
-                            <TextField fx:id="fechaHoraField"
-                                       promptText="AAAA-MM-DD HH:MM:SS"
-                                       GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+                            <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Fecha y Hora:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                            <TextField fx:id="fechaHoraField" promptText="AAAA-MM-DD HH:MM:SS" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
-                            <Label text="Profesional:"
-                                   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                            <TextField fx:id="profesionalField"
-                                       promptText="Nombre del profesional"
-                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Profesional:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                            <TextField fx:id="profesionalField" promptText="Nombre del profesional" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                            <Label text="Mascota:"
-                                   GridPane.columnIndex="2" GridPane.rowIndex="1"/>
-                            <ComboBox fx:id="mascotaComboBox"
-                                      promptText="Seleccione mascota"
-                                      prefWidth="200"
-                                      GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                            <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Mascota:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                            <ComboBox fx:id="mascotaComboBox" prefWidth="200" promptText="Seleccione mascota" GridPane.columnIndex="3" GridPane.rowIndex="1" />
 
-                            <Label text="Tipo de atención:"
-                                   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                            <ComboBox fx:id="tipoComboBox"
-                                      promptText="Seleccione tipo"
-                                      prefWidth="200"
-                                      GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Tipo de atención:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                            <ComboBox fx:id="tipoComboBox" prefWidth="200" promptText="Seleccione tipo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                            <columnConstraints>
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                                <ColumnConstraints />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints />
+                                <RowConstraints />
+                                <RowConstraints />
+                            </rowConstraints>
 
                         </GridPane>
 
                         <!-- CAMPOS DE CONSULTA -->
                         <VBox fx:id="consultaBox" spacing="10.0">
-                            <Label text="Datos de consulta general"
-                                   style="-fx-font-weight: bold; -fx-text-fill: #263746;"/>
+                            <Label style="-fx-font-weight: bold; -fx-text-fill: #263746;" text="Datos de consulta general" />
 
                             <HBox spacing="12.0">
                                 <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                                    <Label text="Motivo de consulta:"/>
-                                    <TextField fx:id="motivoField"
-                                               promptText="Ingrese el motivo de la consulta"/>
+                                    <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Motivo de consulta:" />
+                                    <TextField fx:id="motivoField" promptText="Ingrese el motivo de la consulta">
+                                        <font>
+                                            <Font name="System Bold Italic" size="12.0" />
+                                        </font>
+                                    </TextField>
                                 </VBox>
 
                                 <VBox spacing="5.0">
-                                    <Label text="Duración (minutos):"/>
-                                    <TextField fx:id="duracionField"
-                                               promptText="Ej: 30"
-                                               prefWidth="150"/>
+                                    <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Duración (minutos):" />
+                                    <TextField fx:id="duracionField" prefWidth="150" promptText="Ej: 30" />
                                 </VBox>
                             </HBox>
                         </VBox>
 
                         <!-- CAMPOS DE VACUNACIÓN -->
                         <VBox fx:id="vacunacionBox" spacing="10.0">
-                            <Label text="Datos de vacunación"
-                                   style="-fx-font-weight: bold; -fx-text-fill: #263746;"/>
+                            <Label style="-fx-font-weight: bold; -fx-text-fill: #263746;" text="Datos de vacunación" />
 
                             <HBox spacing="12.0">
                                 <VBox spacing="5.0" HBox.hgrow="ALWAYS">
-                                    <Label text="Tipo de vacuna:"/>
-                                    <ComboBox fx:id="vacunaComboBox"
-                                              promptText="Seleccione vacuna"
-                                              prefWidth="250"/>
+                                    <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Tipo de vacuna:" />
+                                    <ComboBox fx:id="vacunaComboBox" prefWidth="250" promptText="Seleccione vacuna" />
                                 </VBox>
 
                                 <VBox spacing="5.0">
-                                    <Label text="Dosis (ml):"/>
-                                    <TextField fx:id="dosisField"
-                                               promptText="Ej: 0.1"
-                                               prefWidth="150"/>
+                                    <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Dosis (ml):" />
+                                    <TextField fx:id="dosisField" prefWidth="150" promptText="Ej: 0.1" />
                                 </VBox>
                             </HBox>
                         </VBox>
 
                         <HBox spacing="10.0">
-                            <Button text="Registrar atención"
-                                    onAction="#registrarAtencion"
-                                    prefWidth="160"
-                                    prefHeight="35"/>
+                            <Button onAction="#registrarAtencion" prefHeight="35" prefWidth="160" text="Registrar atención" />
 
-                            <Button text="Limpiar"
-                                    onAction="#limpiarFormulario"
-                                    prefWidth="100"
-                                    prefHeight="35"/>
+                            <Button onAction="#limpiarFormulario" prefHeight="35" prefWidth="100" text="Limpiar" />
                         </HBox>
 
-                        <Label fx:id="mensajeLabel"
-                               text="Ingrese los datos para registrar una atención."
-                               style="-fx-text-fill: #64748B;"/>
+                        <Label fx:id="mensajeLabel" style="-fx-text-fill: #64748B;" text="Ingrese los datos para registrar una atención." />
                     </VBox>
 
                     <!-- TABLA DE ATENCIONES -->
-                    <VBox spacing="12.0"
-                          style="-fx-background-color: white; -fx-background-radius: 8;">
+                    <VBox spacing="12.0" style="-fx-background-color: white; -fx-background-radius: 8;">
 
                         <padding>
-                            <Insets top="20" right="20" bottom="20" left="20"/>
+                            <Insets bottom="20" left="20" right="20" top="20" />
                         </padding>
 
-                        <Label text="Atenciones registradas"
-                               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #263746;"/>
+                        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #263746;" text="Atenciones registradas" />
 
                         <!-- BUSCADOR -->
-                        <HBox spacing="10.0" alignment="CENTER_LEFT">
-                            <Label text="Buscar atención:"
-                                   style="-fx-font-weight: bold;"/>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <Label style="-fx-text-fill: #1f2937; -fx-font-weight: bold;" text="Buscar atención:" />
 
-                            <TextField fx:id="buscarAtencionField"
-                                       promptText="Buscar por código, mascota, profesional, detalle o estado..."
-                                       prefWidth="450"/>
+                            <TextField fx:id="buscarAtencionField" prefWidth="450" promptText="Buscar por código, mascota, profesional, detalle o estado...">
+                                <font>
+                                    <Font name="System Bold Italic" size="12.0" />
+                                </font>
+                            </TextField>
                         </HBox>
 
-                        <TableView fx:id="atencionesTable"
-                                   prefHeight="350"
-                                   minWidth="1200"
-                                   VBox.vgrow="ALWAYS">
+                        <TableView fx:id="atencionesTable" minWidth="1200" prefHeight="350" style="-fx-base: #A3A3A3;" VBox.vgrow="ALWAYS">
 
                             <columns>
-                                <TableColumn fx:id="codigoColumn"
-                                             text="Código"
-                                             prefWidth="125"/>
+                                <TableColumn fx:id="codigoColumn" prefWidth="125" text="Código" />
 
-                                <TableColumn fx:id="mascotaColumn"
-                                             text="Mascota"
-                                             prefWidth="120"/>
+                                <TableColumn fx:id="mascotaColumn" prefWidth="120" text="Mascota" />
 
-                                <TableColumn fx:id="tipoColumn"
-                                             text="Tipo"
-                                             prefWidth="110"/>
+                                <TableColumn fx:id="tipoColumn" prefWidth="110" text="Tipo" />
 
-                                <TableColumn fx:id="fechaColumn"
-                                             text="Fecha y hora"
-                                             prefWidth="155"/>
+                                <TableColumn fx:id="fechaColumn" prefWidth="155" text="Fecha y hora" />
 
-                                <TableColumn fx:id="profesionalColumn"
-                                             text="Profesional"
-                                             prefWidth="145"/>
+                                <TableColumn fx:id="profesionalColumn" prefWidth="145" text="Profesional" />
 
-                                <TableColumn fx:id="detalleColumn"
-                                             text="Motivo / Vacuna"
-                                             prefWidth="190"/>
+                                <TableColumn fx:id="detalleColumn" prefWidth="190" text="Motivo / Vacuna" />
 
-                                <TableColumn fx:id="duracionDosisColumn"
-                                             text="Duración / Dosis"
-                                             prefWidth="125"/>
+                                <TableColumn fx:id="duracionDosisColumn" prefWidth="125" text="Duración / Dosis" />
 
-                                <TableColumn fx:id="estadoColumn"
-                                             text="Estado"
-                                             prefWidth="115"/>
+                                <TableColumn fx:id="estadoColumn" prefWidth="115" text="Estado" />
 
-                                <TableColumn fx:id="costoColumn"
-                                             text="Costo"
-                                             prefWidth="110"/>
+                                <TableColumn fx:id="costoColumn" prefWidth="110" text="Costo" />
                             </columns>
                         </TableView>
 
                         <HBox spacing="10.0">
-                            <Button text="Cambiar estado"
-                                    onAction="#cambiarEstado"
-                                    prefWidth="140"
-                                    prefHeight="35"/>
+                            <Button onAction="#cambiarEstado" prefHeight="35" prefWidth="140" text="Cambiar estado" />
 
-                            <Button text="Eliminar atención"
-                                    onAction="#eliminarAtencion"
-                                    prefWidth="150"
-                                    prefHeight="35"/>
+                            <Button onAction="#eliminarAtencion" prefHeight="35" prefWidth="150" text="Eliminar atención" />
 
-                            <Button text="Gestionar mascotas"
-                                    onAction="#abrirMascotas"
-                                    prefWidth="160"
-                                    prefHeight="35"/>
+                            <Button onAction="#abrirMascotas" prefHeight="35" prefWidth="160" text="Gestionar mascotas" />
                         </HBox>
                     </VBox>
 
